@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795188100926,
+      "tag": "0000_plantillas_matriculas",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795286854974,
+      "tag": "0001_acceso_practica",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795472541710,
+      "tag": "0002_acceso_por_usuario",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795553230997,
+      "tag": "0003_volver_modo_practica",
+      "breakpoints": true
+    }
+  ]
+}

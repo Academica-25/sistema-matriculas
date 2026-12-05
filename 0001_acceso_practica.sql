@@ -1,0 +1,13 @@
+ALTER TABLE public.plantillas ALTER COLUMN created_by SET DEFAULT COALESCE(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid);
+ALTER TABLE public.matriculas ALTER COLUMN created_by SET DEFAULT COALESCE(auth.uid(), '00000000-0000-0000-0000-000000000000'::uuid);
+GRANT SELECT, INSERT, UPDATE ON public.plantillas TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.matriculas TO anon;
+CREATE POLICY "practica plantillas lee" ON public.plantillas FOR SELECT TO anon USING (true);
+CREATE POLICY "practica plantillas crea" ON public.plantillas FOR INSERT TO anon WITH CHECK (true);
+CREATE POLICY "practica plantillas actualiza" ON public.plantillas FOR UPDATE TO anon USING (true);
+CREATE POLICY "practica matriculas lee" ON public.matriculas FOR SELECT TO anon USING (true);
+CREATE POLICY "practica matriculas crea" ON public.matriculas FOR INSERT TO anon WITH CHECK (true);
+CREATE POLICY "practica matriculas edita" ON public.matriculas FOR UPDATE TO anon USING (true);
+CREATE POLICY "practica matriculas borra" ON public.matriculas FOR DELETE TO anon USING (true);
+CREATE POLICY "practica archivos lee" ON storage.objects FOR SELECT TO anon USING (bucket_id = 'plantillas');
+CREATE POLICY "practica archivos sube" ON storage.objects FOR INSERT TO anon WITH CHECK (bucket_id = 'plantillas');
